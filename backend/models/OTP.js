@@ -1,13 +1,16 @@
 import { DataTypes } from "sequelize";
-import Sequelize from "../config/db.js";
+import sequelize from "../config/db.js";
 
-const OTP = sequelize.define('OTP', {
-    code: {
-        type: DataTypes.STRING,
-    },
-    expiresAt:{
-        type: DataTypes.DATE,
-    },
-})
+const OTP = sequelize.define("OTP", {
+  code: {
+    type: DataTypes.STRING,
+  },
+  expiresAt: {
+    type: DataTypes.DATE,
+  },
+  UserId: {
+    type: DataTypes.INTEGER,
+  },
+});
 
 export default OTP;

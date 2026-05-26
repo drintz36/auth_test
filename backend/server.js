@@ -5,7 +5,7 @@ import cookieParser from 'cookie-parser';
 import authRoutes from './routes/auth.js';
 import User from './models/User.js';
 import sequelize from './config/db.js';
-
+import OTP from "./models/OTP.js";
 
 dotenv.config()
 
@@ -30,6 +30,10 @@ try {
 app.use('/api/auth', authRoutes)
 
 
+User.hasMany(OTP);
+OTP.belongsTo(User);
+
+sequelize.sync({ alter: true });
 app.get('/', (req, res) => {
     res.send('Hello')
 });

@@ -1,6 +1,6 @@
 import express from 'express';
 import { protect } from '../middleware/auth.js'
-import { register, login } from '../controllers/authControllers.js';
+import { register, login, verifyOTP } from '../controllers/authControllers.js';
 import { cookieOptions } from '../utils/auth.js';
 const router = express.Router();
 
@@ -10,6 +10,11 @@ router.post('/register', register)
 // Login
 
 router.post('/login', login)
+
+// OTP
+
+router.post('/verify-otp', verifyOTP)
+
 // 
 router.get('/me', protect, async (req, res) => {
     res.json(req.header)
