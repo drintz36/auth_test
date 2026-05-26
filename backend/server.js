@@ -2,7 +2,9 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import cookieParser from 'cookie-parser';
-import authRoutes from './routes/auth.js'
+import authRoutes from './routes/auth.js';
+import User from './models/User.js';
+import sequelize from './config/db.js';
 
 
 dotenv.config()
@@ -14,9 +16,17 @@ app.use(cors({
     credentials: true
 }))
 
+
 app.use(express.json());
 app.use(cookieParser());
 
+try {
+    await sequelize.sync();
+    console.log('Database synced');
+} catch (error) {
+    console.error('Database sync error:', error);
+}
+ 
 app.use('/api/auth', authRoutes)
 
 

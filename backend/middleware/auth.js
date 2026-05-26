@@ -1,5 +1,5 @@
 import jwt from  'jsonwebtoken';
-import pool from '../config/db.js';
+import User from '../models/User.js';
 
 export const protect = async (req, res, next ) => {
     try {
@@ -11,16 +11,16 @@ export const protect = async (req, res, next ) => {
         }
         const decode = jwt.verify(token, process.env.JWT_SECRET);
 
-        const user = await pool.query("SELECT id, name, email FROM users WHERE id = $1", [decode.id]);
+        const user = await User.findByPk(decode.id);
 
-        if(user.rows.length === 0){
+        if(!user){
             return res.status(401).json(
                 {
                     message: 'Not authorize, user not found'
                 }
             )
         }
-        req.user = user.rows[0];
+        req.user = user;
         next();
 
     } catch (error) {
