@@ -1,8 +1,9 @@
 import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import { generateToken, cookieOptions, generateOTP } from "../utils/auth.js";
-import transporter from "../utils/sendEmail.js";
+import { transporter } from "../utils/sendEmail.js";
 import OTP from "../models/OTP.js";
+import { sendEmail } from "../utils/sendEmail.js";
 
 // Register
 export const register = async (req, res) => {
@@ -105,7 +106,7 @@ export const login = async (req, res) => {
 export const verifyOTP = async (req, res) => {
   const { email, otp } = req.body;
 
-  // finduser - pending
+  // finduser 
 
   const user = await User.findOne({
     where: { email },

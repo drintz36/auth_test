@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 
-const transporter = nodemailer.createTransport({
+export const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
         user: process.env.EMAIL_USER,
@@ -8,4 +8,12 @@ const transporter = nodemailer.createTransport({
     },
 });
 
-export default transporter;
+
+export const sendEmail = async (email, code) => {
+    await transporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to: email,
+        subject: "Password Reset OTP",
+        text: `Your OTP code is: ${code}`,
+    });
+};
