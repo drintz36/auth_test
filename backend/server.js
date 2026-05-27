@@ -20,20 +20,19 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
+// relationship first
+User.hasMany(OTP);
+OTP.belongsTo(User);
+
 try {
-    await sequelize.sync();
+    await sequelize.sync({ alter: true });
     console.log('Database synced');
 } catch (error) {
     console.error('Database sync error:', error);
 }
  
-app.use('/api/auth', authRoutes)
+app.use('/api/auth', authRoutes);
 
-
-User.hasMany(OTP);
-OTP.belongsTo(User);
-
-sequelize.sync({ alter: true });
 app.get('/', (req, res) => {
     res.send('Hello')
 });

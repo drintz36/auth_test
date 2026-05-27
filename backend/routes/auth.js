@@ -2,6 +2,7 @@ import express from 'express';
 import { protect } from '../middleware/auth.js'
 import { register, login, verifyOTP } from '../controllers/authControllers.js';
 import { cookieOptions } from '../utils/auth.js';
+import { resetPassword } from '../controllers/resetPassword.js';
 const router = express.Router();
 
 // Register
@@ -27,4 +28,9 @@ router.post('/logout', (req, res) => {
     res.json({message: 'Logged out successfully'})
 })
 
+// reset password
+
+router.post('/reset-password', protect, resetPassword)
+
 export default router;
+

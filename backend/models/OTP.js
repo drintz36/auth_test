@@ -11,6 +11,8 @@ const OTP = sequelize.define("OTP", {
   UserId: {
     type: DataTypes.INTEGER,
   },
+}, {
+  tableName: 'OTPs'
 });
 
 export default OTP;
