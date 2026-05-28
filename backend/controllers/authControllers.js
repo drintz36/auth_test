@@ -139,6 +139,11 @@ export const verifyOTP = async (req, res) => {
       message: "OTP expired",
     });
   }
+
+  // delete OTP after success
+
+  await validOTP.destroy();
+
   // create token
   const token = generateToken(user.id);
 
